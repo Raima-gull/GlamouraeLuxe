@@ -1,28 +1,27 @@
 <?php
 include("./Admin/conn.php");
-if(isset($_REQUEST['con-submit'])){
-  
-$name = $_REQUEST['user-name']; 
-$email = $_REQUEST['user-email']; 
-$subject = $_REQUEST['user-subject']; 
-$message = $_REQUEST['user-msg'];
+if (isset($_REQUEST['con-submit'])) {
 
-$name = mysqli_real_escape_string($connection, $name);
-$email = mysqli_real_escape_string($connection, $email);
-$subject = mysqli_real_escape_string($connection, $subject);
-$message = mysqli_real_escape_string($connection, $message);
-
-
-$sql = "INSERT INTO `contact_messages`(`full_name`, `email`, `subject`, `message`) VALUES ('$name', '$email','$subject','$message')";
+  $name = $_REQUEST['user-name'];
+  $email = $_REQUEST['user-email'];
+  $subject = $_REQUEST['user-subject'];
+  $message = $_REQUEST['user-msg'];
+  $name = mysqli_real_escape_string($connection, $name);
+  $email = mysqli_real_escape_string($connection, $email);
+  $subject = mysqli_real_escape_string($connection, $subject);
+  $message = mysqli_real_escape_string($connection, $message);
 
 
-if(mysqli_query($connection, $sql)){
+  $sql = "INSERT INTO `contact_messages`(`full_name`, `email`, `subject`, `message`) VALUES ('$name', '$email','$subject','$message')";
+
+
+  if (mysqli_query($connection, $sql)) {
     header("Location:contact.php?successmsg=Your Message Has Been Sent");
     exit();
-}else{
-     header("Location:contact.php?errormsg=Something Went Wrong");
-     exit();
-}
+  } else {
+    header("Location:contact.php?errormsg=Something Went Wrong");
+    exit();
+  }
 }
 mysqli_close($connection);
 
@@ -130,8 +129,3 @@ include("header.php");
 <?php
 include("footer.php");
 ?>
-
-
-
-
-

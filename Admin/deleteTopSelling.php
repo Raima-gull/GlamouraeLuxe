@@ -14,19 +14,19 @@ if (isset($_POST['id'])) {
 
         $deleteQuery = "DELETE FROM TopSelling WHERE TopSellingId = $id";
         if (mysqli_query($connection, $deleteQuery)) {
-            header("Location: show_topselling.php?successmsg=Top Selling product deleted successfully");
+            header("Location: ShowTopSelling.php?successmsg=Top Selling product deleted successfully");
             exit();
         } else {
-            header("Location: show_topselling.php?errormsg=Failed to delete product from database");
+            header("Location: ShowTopSelling.php?errormsg=Failed to delete product from database");
             exit();
         }
     } else {
-        header("Location: show_topselling.php?errormsg=Product not found");
+        header("Location: ShowTopSelling.php?errormsg=Product not found");
         exit();
     }
 
 } else {
-    header("Location: show_topselling.php?errormsg=Invalid Request");
+    header("Location: ShowTopSelling.php?errormsg=Invalid Request");
     exit();
 }
 ?>

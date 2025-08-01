@@ -7,29 +7,27 @@ if (isset($_REQUEST['register'])) {
     $EmailAddress = $_REQUEST['EmailAddress'];
     $password = $_REQUEST['password'];
     $Roles = 'User';
-
-
+    $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
     $check = mysqli_query($connection, "SELECT EmailAddress FROM users WHERE EmailAddress = '$EmailAddress'");
     if (mysqli_num_rows($check) > 0) {
         header("Location:Register.php?errormsg=Email Already Exist ");
         exit();
     }
-
     $RegQuery = "INSERT INTO `users`(`UserName`, `EmailAddress`, `UserPassword`, `Roles`) 
-    VALUES ('$username', '$EmailAddress', '$password' , '$Roles')";
+    VALUES ('$username', '$EmailAddress', '$hashedPassword' , '$Roles')";
     mysqli_query($connection, $RegQuery);
     header("Location:Register.php?successmsg=Registered Account");
     exit();
 }
 
-
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="utf-8">
-    <title>DarkPan - Bootstrap 5 Admin Template</title>
+    <title>Admin Panel Register-Page</title>
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
     <meta content="" name="keywords">
     <meta content="" name="description">
@@ -114,6 +112,15 @@ if (isset($_REQUEST['register'])) {
     <script src="./Admin/assets/lib/tempusdominus/js/moment-timezone.min.js"></script>
     <script src="./Admin/assets/lib/tempusdominus/js/tempusdominus-bootstrap-4.min.js"></script>
     <script src="./Admin/assets/js/main.js"></script>
+    <script>
+        setTimeout(function() {
+            const flashMsg = document.getElementById('flash-msg');
+            if (flashMsg) {
+                flashMsg.style.transition = "opacity 0.5s ease";
+                flashMsg.style.opacity = 0;
+                setTimeout(() => flashMsg.remove(), 500);
+            }
+        }, 5000);
+    </script>
 </body>
-
 </html>

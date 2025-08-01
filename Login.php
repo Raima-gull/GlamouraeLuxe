@@ -1,42 +1,49 @@
 <?php
-
 include_once("./Admin/conn.php");
 session_start();
-if (isset($_SESSION['EmailAddress']) && isset($_SESSION['Role']) == 'Admin') {
+if (isset($_SESSION['EmailAddress']) && $_SESSION['Role'] == 'Admin') {
     header("Location: ./Admin/index.php");
-} elseif (isset($_SESSION['EmailAddress']) && isset($_SESSION['Role']) == 'User') {
-    header("Location:index.php");
+    exit();
+} elseif (isset($_SESSION['EmailAddress']) && $_SESSION['Role'] == 'User') {
+    header("Location: index.php");
+    exit();
 }
-
 if (isset($_REQUEST['loginNow'])) {
     $EmailAddress = $_REQUEST['EmailAddress'];
     $password = $_REQUEST['password'];
-
-    $LoginQuery = "SELECT * FROM `users` WHERE EmailAddress = '$EmailAddress' AND UserPassword = '$password'";
+    $LoginQuery = "SELECT * FROM `users` WHERE EmailAddress = '$EmailAddress'";
     $result = mysqli_query($connection, $LoginQuery);
     if (mysqli_num_rows($result) > 0) {
         $row = mysqli_fetch_assoc($result);
-        if ($row['Roles'] == 'Admin') {
+        if (password_verify($password, $row['UserPassword'])) {
             $_SESSION['Name'] = $row['UserName'];
             $_SESSION['EmailAddress'] = $EmailAddress;
-            $_SESSION['Role'] = 'Admin';
-            header("Location: ./Admin/index.php");
-        } elseif ($row['Roles'] == 'User') {
-            $_SESSION['Name'] = $row['UserName'];
-            $_SESSION['EmailAddress'] = $EmailAddress;
-            $_SESSION['Role'] = 'User';
-            header("Location:index.php");
+            $_SESSION['Role'] = $row['Roles'];
+
+            if ($row['Roles'] == 'Admin') {
+                header("Location: ./Admin/index.php");
+            } else {
+                header("Location: index.php");
+            }
+            exit();
+        } else {
+            header("Location:login.php?errormsg=Invalid Credentials");
+            exit();
         }
+    } else {
+        header("Location:login.php?errormsg=Account not found");
+        exit();
     }
 }
-
 ?>
+
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="utf-8">
-    <title>DarkPan - Bootstrap 5 Admin Template</title>
+    <title>Admin Panel Login-Page</title>
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
     <meta content="" name="keywords">
     <meta content="" name="description">
@@ -112,6 +119,15 @@ if (isset($_REQUEST['loginNow'])) {
     <script src="./Admin/assets/lib/tempusdominus/js/moment-timezone.min.js"></script>
     <script src="./Admin/assets/lib/tempusdominus/js/tempusdominus-bootstrap-4.min.js"></script>
     <script src="./Admin/assets/js/main.js"></script>
+    <script>
+        setTimeout(function() {
+            const flashMsg = document.getElementById('flash-msg');
+            if (flashMsg) {
+                flashMsg.style.transition = "opacity 0.5s ease";
+                flashMsg.style.opacity = 0;
+                setTimeout(() => flashMsg.remove(), 500);
+            }
+        }, 5000);
+    </script>
 </body>
-
 </html>

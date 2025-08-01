@@ -1,3 +1,5 @@
+
+
 <?php
 $title = "Comapre & Choose Page";
 include_once "./Admin/conn.php";
@@ -6,7 +8,7 @@ $category = isset($_GET['category']) ? $_GET['category'] : '';
 $products = [];
 
 if ($category == 'Jewelry') {
-    $stmt = $connection->prepare("SELECT * FROM addjewellery order by JewelleryId desc");
+$stmt = $connection->prepare("SELECT * FROM addjewellery ORDER BY JewelleryId DESC LIMIT 8");
     $stmt->execute();
     $result = $stmt->get_result();
     while ($row = $result->fetch_assoc()) {
@@ -32,7 +34,6 @@ if ($category == 'Jewelry') {
         ];
     }
 }
-
 include("header.php");
 ?>
 

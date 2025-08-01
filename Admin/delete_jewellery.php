@@ -15,11 +15,11 @@ if (isset($_POST['id'])) {
 
     $deleteQuery = "DELETE FROM AddJewellery WHERE JewelleryId = $id";
     if (mysqli_query($connection, $deleteQuery)) {
-        header("Location: show_jewellery.php?successmsg=Product deleted successfully");
+        header("Location: ShowJewellery.php?successmsg=Product deleted successfully");
     } else {
-        header("Location: show_jewellery.php?errormsg=Failed to delete product");
+        header("Location: ShowJewellery.php?errormsg=Failed to delete product");
     }
 } else {
-    header("Location: show_jewellery.php?errormsg=Invalid Request");
+    header("Location: ShowJewellery.php?errormsg=Invalid Request");
 }
 ?>

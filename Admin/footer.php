@@ -45,6 +45,17 @@
     $(document).ready( function () {
     $('#myTable').DataTable();
 } );
+
+
+   setTimeout(function() {
+    const flashMsg = document.getElementById('flash-msg');
+    if (flashMsg) {
+      flashMsg.style.transition = "opacity 0.5s ease";
+      flashMsg.style.opacity = 0;
+      setTimeout(() => flashMsg.remove(), 500); 
+    }
+  }, 5000);
+
 </script>
 
 

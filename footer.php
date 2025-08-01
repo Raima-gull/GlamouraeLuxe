@@ -1,43 +1,37 @@
+
+
 <footer class="footer">
   <div class="footer-content">
-
     <div class="footer-section about" style="margin-right: 3%; margin-top: -8px;">
       <p class="tagline">Bringing Beauty to Your Doorstep</p>
-
       <h4>About Us</h4>
       <p class="about-text">
         We aim to connect customers with quality cosmetics and imitation jewelry products,
         combining beauty with affordability and convenience.
       </p>
     </div>
-
     <div class="footer-section">
       <h4>Information</h4>
       <ul>
-        <li><a href="#">About Us</a></li>
-        <li><a href="#">Contact Us</a></li>
-        <li><a href="#">Blog</a></li>
-        <li><a href="#">Customer Reviews</a></li>
+        <li><a href="./about.php">About Us</a></li>
+        <li><a href="./contact.php">Contact Us</a></li>
+        <li><a href="./blog.php">Blog</a></li>
       </ul>
     </div>
-
     <div class="footer-section">
       <h4>Helpful Links</h4>
       <ul>
-        <li><a href="#">Home</a></li>
-        <li><a href="#">Cosmetics</a></li>
-        <li><a href="#">Jewellery</a></li>
+        <li><a href="./index.php">Home</a></li>
+        <li><a href="./cosmetics.php">Cosmetics</a></li>
+        <li><a href="./jewellery.php">Jewellery</a></li>
       </ul>
     </div>
-
     <div class="footer-section contact-box">
       <h4>Quick Contact</h4>
       <p>Have questions or need assistance? We’re here to help you.</p>
       <a href="./contact.php"><button class="contact-btn">Contact Now</button></a>
     </div>
-
   </div>
-
   <div class="footer-bottom">
     <p>2025 © Jenny’s Glamouraé Luxe. All Rights Reserved.</p>
   </div>
@@ -163,7 +157,16 @@ function updateCartCountDisplay(count) {
     }
   }, 5000);
 
-
+        setTimeout(function() {
+            var toast = document.getElementById("toast-message");
+            if (toast) {
+                toast.style.opacity = "0";
+                setTimeout(function() {
+                    toast.remove();
+                }, 500); // wait for fade out transition
+            }
+        }, 3000); // show for 2 seconds
+    
 
 </script>
 

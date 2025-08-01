@@ -109,7 +109,7 @@ header("Expires: 0");
                     <a href="./ShowCos.php" style="margin-top: 8px;" class="nav-item nav-link <?php echo $_SERVER['REQUEST_URI'] == '/Glamourae_Luxe/Admin/ShowCos.php' ? 'active' : '' ?>"><i class="fas fa-magic"></i>   Show Cosmetics</a>               
                     <a href="./ShowJewellery.php" style="margin-top: 8px;" class="nav-item nav-link <?php echo $_SERVER['REQUEST_URI'] == '/Glamourae_Luxe/Admin/ShowJewellery.php' ? 'active' : '' ?>"><i class="fas fa-gem"></i>   Show Jewellery</a>               
                     <a href="./AddTopSelling.php" style="margin-top: 8px;" class="nav-item nav-link <?php echo $_SERVER['REQUEST_URI'] == '/Glamourae_Luxe/Admin/AddTopSelling.php' ? 'active' : '' ?>"><i class="fas fa-gem"></i>   Add Top Selling</a>               
-                    <a href="./ShowTopsSelling.php" style="margin-top: 8px;" class="nav-item nav-link <?php echo $_SERVER['REQUEST_URI'] == '/Glamourae_Luxe/Admin/ShowTopSelling.php' ? 'active' : '' ?>"><i class="fas fa-gem"></i>   Show Top Selling</a>               
+                    <a href="./ShowTopSelling.php" style="margin-top: 8px;" class="nav-item nav-link <?php echo $_SERVER['REQUEST_URI'] == '/Glamourae_Luxe/Admin/ShowTopSelling.php' ? 'active' : '' ?>"><i class="fas fa-gem"></i>   Show Top Selling</a>               
                 </div>
             </nav>
         </div>
@@ -121,9 +121,6 @@ header("Expires: 0");
                 <a href="#" class="sidebar-toggler flex-shrink-0">
                     <i class="fa fa-bars"></i>
                 </a>
-                <form class="d-none d-md-flex ms-4">
-                    <input style="background-color: black;" class="form-control bg-dark border-0" type="search" placeholder="Search">
-                </form>
                 <div class="navbar-nav align-items-center ms-auto">
                     <div class="nav-item dropdown">
                         <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">

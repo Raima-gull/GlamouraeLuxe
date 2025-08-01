@@ -1,3 +1,5 @@
+
+
 <?php
 $title = "Cosmetics Page";
 include_once "header.php";
@@ -22,7 +24,6 @@ while ($row = mysqli_fetch_assoc($result)) {
         'quantity' => (int)$row['Quantity']
     ];
 }
-
 $categoryArray = [
     ['id' => 'lips', 'name' => 'Lips', 'icon' => 'fa-kiss-wink-heart', 'banner' => './Assets/Images/Lips.png'],
     ['id' => 'face', 'name' => 'Face', 'icon' => 'fa-sun', 'banner' => './Assets/Images/face.png'],
@@ -30,8 +31,6 @@ $categoryArray = [
     ['id' => 'palettes', 'name' => 'Blushes', 'icon' => 'fa-palette', 'banner' => './Assets/Images/Palletes.png'],
     ['id' => 'brushes', 'name' => 'Brushes', 'icon' => 'fa-brush', 'banner' => './Assets/Images/brushes.png']
 ];
-
-
 ?>
 
 

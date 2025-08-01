@@ -1,5 +1,6 @@
-<?php
 
+
+<?php
 include_once("./conn.php");
 
 $CosTitle = mysqli_real_escape_string($connection, $_REQUEST['CosTitle']);

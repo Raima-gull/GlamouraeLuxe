@@ -1,6 +1,13 @@
 <?php
 session_start();
 
+
+// Redirect if cart is empty
+if (empty($_SESSION['cart'])) {
+    header("Location: index.php?message=emptycart");
+    exit();
+}
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (isset($_POST['remove_id'])) {
         $removeId = $_POST['remove_id'];
@@ -12,7 +19,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
         }
     }
-
     if (isset($_POST['id']) && isset($_POST['quantity'])) {
         $id = $_POST['id'];
         $quantity = intval($_POST['quantity']);
@@ -26,11 +32,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             unset($item);
         }
     }
-
     header("Location: " . $_SERVER['PHP_SELF']);
     exit();
 }
-
 $title = "Cart Items";
 include("header.php");
 ?>

@@ -107,10 +107,8 @@ $latestProducts = [
 <div class="blog-container">
   <h2 class="blog-h2">Our Insightful <span>Blog</span></h2>
   <p class="blog-intro">Explore expert advice, product highlights, and stories behind your favorite cosmetics and jewelry collections.</p>
-
   <div class="blog-blog-grid">
-    <?php
-    foreach ($blogPosts as $post) {
+    <?php foreach ($blogPosts as $post) {
       if ($post['type'] === 'main') {
         echo '<div class="blog-main-post">';
         echo '<img src="' . $post['image'] . '" alt="Main Blog">';
@@ -119,13 +117,9 @@ $latestProducts = [
         echo '<p>' . $post['description'] . '</p>';
         echo '<a href="blog-detail.php?id=' . $post['id'] . '">' . ($post['cta'] ?? 'Read More →') . '</a>';
         echo '</div></div>';
-      }
-    }
-    ?>
-
+      }}?>
     <div class="blog-side-posts">
-      <?php
-      foreach ($blogPosts as $post) {
+      <?php foreach ($blogPosts as $post) {
         if ($post['type'] === 'side') {
           echo '<div class="blog-side-post">';
           echo '<img src="' . $post['image'] . '" alt="Post">';
@@ -133,16 +127,12 @@ $latestProducts = [
           echo '<h4>' . $post['title'] . '</h4>';
           echo '<a href="blog-detail.php?id=' . $post['id'] . '">' . ($post['cta'] ?? 'Read More →') . '</a>';
           echo '</div></div>';
-        }
-      }
-      ?>
+        }}?>
     </div>
   </div>
-
   <h2 class="blog-latest-stories-title">Latest Stories</h2>
   <div class="blog-latest-stories">
-    <?php
-    foreach ($latestProducts as $product) {
+    <?php foreach ($latestProducts as $product) {
       echo '<div class="blog-story">';
       echo '<img src="' . $product['image'] . '" alt="' . $product['title'] . '">';
       echo '<div class="blog-story-content">';
@@ -151,8 +141,7 @@ $latestProducts = [
       echo '<p>' . $product['description'] . '</p>';
       echo '<a href="blog-detail.php?id=' . $product['id'] . '">Read More →</a>';
       echo '</div></div>';
-    }
-    ?>
+    } ?>
   </div>
 </div>
 

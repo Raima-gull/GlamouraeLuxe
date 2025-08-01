@@ -1,12 +1,13 @@
+
+
+
 <?php
 $title = "Jewellery Page";
 include_once "header.php";
 include_once "./Admin/conn.php";
-
 $showquery = "SELECT * FROM addjewellery order by Jewelleryid desc";
 $result = mysqli_query($connection, $showquery);
 $productArray = [];
-
 function normalizeCategory($rawCategory)
 {
     $category = strtolower(trim($rawCategory));
@@ -24,10 +25,8 @@ function normalizeCategory($rawCategory)
             return $category;
     }
 }
-
 while ($row = mysqli_fetch_assoc($result)) {
     $category = normalizeCategory($row['JewelleryCategory']);
-
     $productArray[] = [
         'id' => (int)$row['JewelleryId'],
         'name' => htmlspecialchars($row['JewelleryTitle']),
@@ -39,14 +38,12 @@ while ($row = mysqli_fetch_assoc($result)) {
         'quantity' => (int)$row['Quantity']
     ];
 }
-
 $categoryArray = [
     ['id' => 'necklaces', 'name' => 'necklaces', 'icon' => 'fa-gem', 'banner' => './Assets/Images/Necklace.png'],
     ['id' => 'Rings', 'name' => 'Rings', 'icon' => 'fa-ring', 'banner' => './Assets/Images/Rings.png'],
     ['id' => 'Bracelets', 'name' => 'Bracelets', 'icon' => 'fa-link', 'banner' => './Assets/Images/bracelets.png'],
     ['id' => 'Earings', 'name' => 'Earings', 'icon' => 'fa-star', 'banner' => './Assets/Images/Earings.png']
 ];
-
 ?>
 
 <style>

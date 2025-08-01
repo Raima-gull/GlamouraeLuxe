@@ -15,11 +15,11 @@ if (isset($_POST['id'])) {
 
     $deleteQuery = "DELETE FROM addcos WHERE CosId = $id";
     if (mysqli_query($connection, $deleteQuery)) {
-        header("Location: show_cosmetics.php?successmsg=Product deleted successfully");
+        header("Location: ShowCos.php?successmsg=Product deleted successfully");
     } else {
-        header("Location: show_cosmetics.php?errormsg=Failed to delete product");
+        header("Location: ShowCos.php?errormsg=Failed to delete product");
     }
 } else {
-    header("Location: show_cosmetics.php?errormsg=Invalid Request");
+    header("Location: ShowCos.php?errormsg=Invalid Request");
 }
 ?>

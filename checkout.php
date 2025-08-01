@@ -1,12 +1,9 @@
 <?php
 session_start();
 include("./Admin/conn.php");
-
 $successMsg = "";
 $errorMsg = "";
-
 if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['confirmOrder'])) {
-
     $name = trim($_POST['name']);
     $address = trim($_POST['address']);
     $email = trim($_POST['email']);
@@ -15,14 +12,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['confirmOrder'])) {
     $dob = !empty($_POST['dob']) ? trim($_POST['dob']) : null;
     $category = !empty($_POST['category']) ? trim($_POST['category']) : null;
     $remarks = !empty($_POST['remarks']) ? trim($_POST['remarks']) : null;
-
     $cartItems = $_SESSION['cart'] ?? [];
-
     if (empty($cartItems)) {
         $errorMsg = "Your cart is empty. Please add products before checking out.";
     } else {
         mysqli_begin_transaction($connection);
-
         try {
             $stmt = mysqli_prepare($connection, "INSERT INTO customers (name, address, email, workPhone, cellNo, dob, category, remarks) VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
             mysqli_stmt_bind_param($stmt, "ssssssss", $name, $address, $email, $workPhone, $cellNo, $dob, $category, $remarks);
@@ -49,21 +43,15 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['confirmOrder'])) {
                 mysqli_stmt_bind_param($stmt, "isidd", $orderId, $item['name'], $item['quantity'], $item['price'], $subtotal);
                 if (!mysqli_stmt_execute($stmt)) {
                     throw new Exception("Failed to insert order item: " . $item['name']);
-                }
-            }
+                }}
             mysqli_stmt_close($stmt);
-
             mysqli_commit($connection);
-
             unset($_SESSION['cart']);
-
             $successMsg = "Order placed successfully! Thank you for your purchase.";
         } catch (Exception $e) {
             mysqli_rollback($connection);
             $errorMsg = "Error: " . $e->getMessage();
-        }
-    }
-}
+        }}}
 $title = "checkout page";
 include("header.php");
 ?>

@@ -93,8 +93,6 @@ $latestProducts = [
 
 
 $id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
-
-
 function findItemById($id, $arrays)
 {
     foreach ($arrays as $array) {
@@ -106,10 +104,8 @@ function findItemById($id, $arrays)
     }
     return null;
 }
-
 $item = findItemById($id, [$blogPosts, $latestProducts]);
 ?>
-
 <div class="detail-container">
     <?php if ($item): ?>
         <img class="detail-image" src="<?php echo ($item['image']); ?>" alt="<?php echo ($item['title']); ?>">

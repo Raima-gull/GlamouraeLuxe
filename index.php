@@ -123,16 +123,7 @@ while ($row = mysqli_fetch_assoc($result)) {
       </div>`;
   }
 
-  document.addEventListener('DOMContentLoaded', () => {
-    const container = document.getElementById('topSellingGrid');
-    renderProducts(topSellingProducts);
-
-    function renderProducts(products) {
-      container.innerHTML = products.length
-        ? products.map(createProductCard).join('')
-        : '<p>No products available.</p>';
-    }
-
+ 
     // Search input support (if present)
     const searchInput = document.getElementById('searchInput') || document.getElementById('fullsearchinput');
     if (searchInput) {
